@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fake News Detector</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>📰 Fake News Detector</h2>
+
+    <form id="newsForm" method="POST">
+        <textarea name="news" placeholder="Enter news here..." required></textarea>
+        <br>
+        <button type="submit">Check</button>
+    </form>
+
+    <!-- LOADER -->
+    <div id="loader" class="loader" style="display:none;">
+        <img src="/static/loader.gif" class="gif">
+        <p>Analyzing news...</p>
+
+        <!-- Progress Bar -->
+        <div class="progress">
+            <div class="progress-bar"></div>
+        </div>
+    </div>
+
+    {% if result %}
+        <div class="result">{{ result }}</div>
+    {% endif %}
+
+</div>
+
+<script>
+document.getElementById("newsForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    document.getElementById("loader").style.display = "block";
+
+    setTimeout(() => {
+        this.submit();
+    }, 3000); // 3 sec delay
+});
+</script>
+
+</body>
+</html>
